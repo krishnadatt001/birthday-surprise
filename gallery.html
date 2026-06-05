@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Our Funny Memory Gallery ❤️</title>
+
+<style>
+body{
+    margin:0;
+    background:linear-gradient(135deg,#ffe6f0,#fff5f8);
+    font-family:Arial,sans-serif;
+    text-align:center;
+    padding:30px;
+}
+
+h1{
+    color:#ff4081;
+}
+
+#gallery{
+    margin-top:20px;
+}
+
+img{
+    width:80%;
+    max-width:500px;
+    height:auto;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+
+#comment{
+    margin-top:20px;
+    font-size:22px;
+    color:#d63384;
+    font-weight:bold;
+    padding:15px;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:#ff4081;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<h1>📸 Our Funny Memory Gallery ❤️</h1>
+
+<div id="gallery">
+    <img id="photo" src="photo1.jpg">
+    <div id="comment">
+        😂 Photo 1: Look at you pretending to be innocent!
+    </div>
+</div>
+
+<button onclick="nextPhoto()">➡ Next Photo</button>
+
+<script>
+
+const photos = [
+{
+img:"photo1.jpg",
+text:"😂 Look at you pretending to be innocent!"
+},
+{
+img:"photo2.jpg",
+text:"😍 Warning: This smile has stolen hearts "
+},
+{
+img:"photo3.jpg",
+text:"nature lover, but also a professional heart thief "
+},
+{
+img:"photo4.jpg",
+text:"🙈 thoda jyada hi Ai ho gya ye mai toh pura badal gya"
+},
+];
+
+let current = 0;
+
+function nextPhoto(){
+
+current++;
+
+if(current >= photos.length){
+
+document.getElementById("gallery").innerHTML =
+`
+<h2 style="color:#ff4081;">
+🎉 End of Gallery 🎉
+</h2>
+
+<h3>
+❤️ Final Verdict: You're still my favorite person in every photo.
+❤️
+</h3>
+
+<p style="font-size:22px;">
+🏆 Awards Won:
+<br><br>
+🥇 Best Smile
+<br>
+🥇 Cutest Human Alive
+<br>
+🥇 Professional Heart Thief
+<br>
+🥇 Birthday Girl of the Year
+</p>
+`;
+
+document.querySelector("button").style.display="none";
+return;
+}
+
+document.getElementById("photo").src = photos[current].img;
+document.getElementById("comment").innerHTML = photos[current].text;
+}
+
+</script>
+
+</body>
+</html>
+```

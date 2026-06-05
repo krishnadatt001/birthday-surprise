@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎂 Funny Birthday Quiz 🎂</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background: linear-gradient(135deg,#ffe6f2,#fff5f8);
+    padding:20px;
+}
+
+h1{
+    color:#ff1493;
+}
+
+.quiz{
+    margin:40px auto;
+    padding:20px;
+    background:white;
+    border-radius:20px;
+    max-width:700px;
+    box-shadow:0 0 15px rgba(0,0,0,0.15);
+}
+
+.options{
+    position:relative;
+    height:180px;
+}
+
+button{
+    position:absolute;
+    padding:12px 18px;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.correct{
+    background:#4CAF50;
+    color:white;
+}
+
+.wrong{
+    background:#ff4d4d;
+    color:white;
+}
+
+.result{
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+    color:#ff1493;
+}
+
+#alphabetQuiz{
+    position:relative;
+    height:250px;
+    border:2px dashed pink;
+    border-radius:20px;
+}
+
+.fly{
+    background:#ff4d4d;
+    color:white;
+}
+
+#correctLetter{
+    background:#4CAF50;
+    color:white;
+    left:250px;
+    top:120px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎂 Birthday Fun Quiz 😂</h1>
+
+<!-- Question 1 -->
+<div class="quiz">
+<h2>1. What is your hidden superpower? 🦸‍♀️</h2>
+
+<div class="options">
+<button class="wrong" style="left:20px;top:20px;" onmouseover="move(this)">Flying</button>
+
+<button class="wrong" style="left:220px;top:20px;" onmouseover="move(this)">Reading Minds</button>
+
+<button class="correct" style="left:420px;top:20px;"
+onclick="showResult('r1','😂 Correct! Sleeping anywhere anytime is a superpower.')">
+Sleeping Anywhere Anytime
+</button>
+
+<button class="wrong" style="left:150px;top:100px;" onmouseover="move(this)">Invisibility</button>
+</div>
+
+<p id="r1" class="result"></p>
+</div>
+
+<!-- Question 2 -->
+<div class="quiz">
+<h2>1. What is your current weight? ⚖️</h2>
+
+<div class="options">
+<button class="wrong" style="left:20px;top:20px;" onmouseover="move(this)">5 Kg</button>
+
+<button class="wrong" style="left:220px;top:20px;" onmouseover="move(this)">36Kg</button>
+
+<button class="wrong" style="left:420px;top:20px;" onmouseover="move(this)">75 Kg</button>
+
+<button class="correct" style="left:150px;top:100px;"
+onclick="showResult('r3','👑 A Queen never reveals her weight 😂❤️')">
+110kg
+</button>
+</div>
+<h2>2. Which alphabet do I like the most? ❤️</h2>
+
+<div id="alphabetQuiz">
+
+<button class="fly" style="left:50px;top:50px;" onmouseover="moveButton(this)">A</button>
+
+<button class="fly" style="left:180px;top:50px;" onmouseover="moveButton(this)">B</button>
+
+<button class="fly" style="left:350px;top:50px;" onmouseover="moveButton(this)">S</button>
+
+<button id="correctLetter" onclick="correctAnswer()">R</button>
+
+</div>
+
+<p id="result" class="result"></p>
+</div>
+
+<h2>4. What is the best exercise? 🏃‍♀️</h2>
+
+<div class="options">
+<button class="wrong" style="left:20px;top:20px;" onmouseover="move(this)">Running</button>
+
+<button class="wrong" style="left:220px;top:20px;" onmouseover="move(this)">Gym</button>
+
+<button class="correct" style="left:420px;top:20px;"
+onclick="showResult('r2','🍰 Correct! Running toward cake burns extra calories 😂')">
+Running Toward Cake
+</button>
+
+<button class="wrong" style="left:150px;top:100px;" onmouseover="move(this)">Yoga</button>
+</div>
+
+<p id="r2" class="result"></p>
+</div>
+
+<!-- Question 3 -->
+<div class="quiz">
+
+<p id="r3" class="result"></p>
+</div>
+
+<!-- Question 4 -->
+<div class="quiz">
+
+<script>
+
+function move(btn){
+    let x = Math.random()*500;
+    let y = Math.random()*120;
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+function moveButton(btn){
+    let x = Math.random()*500;
+    let y = Math.random()*180;
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+function showResult(id,msg){
+    document.getElementById(id).innerHTML = msg;
+}
+
+function correctAnswer(){
+    document.getElementById("result").innerHTML =
+    "🎉 Correct! You finally caught the only clickable answer 😂❤️";
+}
+
+</script>
+
+</body>
+</html>
+
+kesa lga mja aagya na😂️

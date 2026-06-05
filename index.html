@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Happy Birthday </title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    text-align:center;
+    background:linear-gradient(45deg,#ff9a9e,#fad0c4,#fbc2eb);
+    overflow-x:hidden;
+}
+
+h1{
+    font-size:60px;
+    color:white;
+    margin-top:50px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 10px white; }
+    to{ text-shadow:0 0 30px gold; }
+}
+
+.balloon{
+    position:fixed;
+    bottom:-100px;
+    font-size:50px;
+    animation: float 10s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(0);}
+    to{transform:translateY(-120vh);}
+}
+
+.section{
+    background:white;
+    width:80%;
+    margin:30px auto;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+
+button{
+    padding:15px 30px;
+    font-size:20px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    margin:10px;
+    background:#ff4081;
+    color:white;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+#surprise{
+    display:none;
+    font-size:25px;
+    color:#ff0066;
+    margin-top:20px;
+    font-weight:bold;
+}
+.confetti{
+    position:fixed;
+    font-size:30px;
+    animation:fall 4s linear forwards;
+    z-index:9999;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px) rotate(0deg);
+    }
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="balloon" style="left:10%;">🎈</div>
+<div class="balloon" style="left:30%;animation-delay:2s;">🎈</div>
+<div class="balloon" style="left:50%;animation-delay:4s;">🎈</div>
+<div class="balloon" style="left:70%;animation-delay:1s;">🎈</div>
+<div class="balloon" style="left:90%;animation-delay:3s;">🎈</div>
+
+<h1>🎂 HAPPY BIRTHDAY 🎂</h1>
+
+<div class="section">
+<h2>🎂 Dear nirmal jeet kaur 👑</h2>
+<p>
+Today is not just a birthday...
+It's the anniversary of the day the world became a little brighter,
+a little crazier, and a lot more beautiful.or aapki aawaj ke kya hi kehne ❤️
+</p>
+</div>
+
+<div class="section">
+<h2>😂 Official Birthday Facts</h2>
+<p>✔ You are now 1 year older.😂</p>
+<p>✔ Scientists are still studying how you're this cute.</p>
+<p>✔ Cake calories don't count today.bas tut pado😜</p>
+<p>✔ You have permission to be dramatic all day. 😜</p>
+</div>
+
+<div class="section">
+<h2>🎁 Secret Birthday Surprise</h2>
+
+<button onclick="showSurprise()">
+🎁 Click For Surprise
+</button>
+
+<div id="surprise">
+❤️ Congratulations! ❤️<br><br>
+You unlocked:<br>
+🏆 World's Cutest Human Award<br>
+🥇 Best Smile Award<br>
+🎂 Unlimited Birthday Happiness<br>
+💖 Lifetime Supply of Love
+</div>
+</div>
+
+<div class="section">
+<h2>🎮 Birthday Challenge</h2>
+<p>Think you can catch all the cakes? if you cant then you have to do something special</p>
+
+<button onclick="window.open('game.html','_blank')">
+🎮 Play Birthday Game
+</button>
+</div>
+
+<div class="section">
+<h2>💌 Final Message</h2>
+
+<p>
+May your day be filled with laughter, love,
+cake, happiness, and unforgettable memories.
+Thank you for being such an amazing person.
+Never stop smiling because your smile makes the world brighter.
+❤️✨🎂
+</p>
+
+<h2>HAPPY BIRTHDAY [nimmi] 🎉🎉🎉</h2>
+</div>
+
+<script>
+function showSurprise(){
+    document.getElementById("surprise").style.display="block";
+    alert("🎉 Surprise Unlocked! 🎉");
+}
+
+setInterval(()=>{
+    document.title =
+    document.title=="🎂 Happy Birthday neet aspirant❤️"
+    ? "🎉 Birthday Queen 👑"
+    : "🎂 Happy Birthday dear 🎂 ";
+},1000);
+function startSurprise(){
+
+    document.getElementById("loading").style.display="block";
+
+    let percent = 0;
+
+    let loader = setInterval(function(){
+
+        percent += 5;
+
+        document.getElementById("percent").innerHTML =
+        "Loading Birthday Secret... " + percent + "%";
+
+        if(percent >= 100){
+
+            clearInterval(loader);
+
+            document.getElementById("loading").style.display="none";
+
+            document.getElementById("finalMessage").style.display="block";
+
+            launchConfetti();
+
+            alert("🎉 Happy Birthday Beautiful! 🎂❤️");
+        }
+
+    },150);
+}
+
+function launchConfetti(){
+
+    for(let i=0;i<100;i++){
+
+        let confetti = document.createElement("div");
+
+        confetti.className = "confetti";
+
+        let emojis = ["🎉","🎊","🎂","🎁","💖","✨","🌹"];
+
+        confetti.innerHTML =
+        emojis[Math.floor(Math.random()*emojis.length)];
+
+        confetti.style.left =
+        Math.random()*100 + "vw";
+
+        confetti.style.animationDuration =
+        (Math.random()*3+2) + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(()=>{
+            confetti.remove();
+        },5000);
+    }
+}
+</script>
+<div class="section">
+    <h2>💖 Special Birthday Surprise 💖</h2>
+
+    <button onclick="startSurprise()">
+        🎁 Open Secret Birthday Gift
+    </button>
+
+    <div id="loading" style="display:none;margin-top:20px;">
+        <h3 id="percent">Loading Birthday Secret... 0%</h3>
+    </div>
+
+    <div id="finalMessage" style="display:none;">
+        <h1>🎉 SURPRISE! 🎉</h1>
+
+        <h2>❤️ Thank You For Existing ❤️</h2>
+
+        <p style="font-size:25px;">
+            Out of 8 billion people,<br>
+            you are special one 💖
+        </p>
+
+        <p style="font-size:22px;">
+            May your smile always stay bright,<br>
+            your dreams come true,<br>
+            and your birthday be filled with happiness. 🎂✨
+        </p>
+
+        <h1>👑 Birthday Queen sab ht jao aaj👑</h1>
+    </div>
+</div>
+<div class="section">
+<h2>🏆 Official Birthday Report Card</h2>
+
+<p>😁 Cuteness: 100/100</p>
+<p>😂 Funny Level: Unlimited</p>
+<p>🎂 Cake Eating Skill: Expert [weight gainer]</p>
+<p>💖 Making Me Smile: Infinite</p>
+<p>👑 Queen Energy: Maximum</p>
+<p>👑 angry hone ka pta hi nhi chlta ki baat kya hai are bta do diya kro</p>
+<p>👑 next weight target should: 100kg</p>
+
+<button onclick="alert('🎉 Congratulations! You have officially been promoted to Birthday Queen! 👑')">
+Claim Your Award
+</button>
+</div>
+<div class="section">
+<div class="section">
+
+<h2>⏳ Time Machine Activated ❤️</h2>
+
+<p>
+Ready for a journey through our favorite memories? 💕<br>
+Choose what you'd like to enjoy first! ✨
+</p>
+
+<div style="margin-top:20px;">
+
+<button onclick="window.open('gallery.html','_blank')">
+📸 Let's Enjoy Our Old Days
+</button>
+
+<button onclick="window.open('music.html','_blank')">
+🎵 Listen To Our Special Song
+</button>
+
+</div>
+
+<p style="margin-top:20px;">
+📸 Relive our beautiful memories<br>
+🎵 Enjoy the song that reminds me of you ❤️
+</p>
+
+</div>
+<button onclick="openQuiz()">🎮 Play Quiz</button>
+</div>
+
+</script>
+<script>
+function openQuiz() {
+    window.open("quiz.html", "_blank");
+}
+</script>
+<script>

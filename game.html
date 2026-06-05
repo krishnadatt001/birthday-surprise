@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Birthday Cake Catch Game</title>
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:linear-gradient(to bottom,#ff9a9e,#fad0c4);
+    font-family:Arial,sans-serif;
+    text-align:center;
+}
+h1{
+    color:white;
+}
+#basket{
+    position:absolute;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:60px;
+}
+.cake{
+    position:absolute;
+    font-size:40px;
+}
+#score{
+    position:absolute;
+    top:10px;
+    left:10px;
+    font-size:25px;
+    color:white;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<h1>🎂 Catch the Birthday Cakes! 🎂</h1>
+<div id="score">Score: 0 | Missed: 0</div>
+<div id="basket">🧺</div>
+
+<script>
+let basket = document.getElementById("basket");
+let scoreBox = document.getElementById("score");
+
+let basketX = window.innerWidth/2;
+let score = 0;
+let missed = 0;
+
+document.addEventListener("mousemove", e=>{
+    basketX = e.clientX;
+    basket.style.left = basketX + "px";
+});
+
+function createCake(){
+    let cake = document.createElement("div");
+    cake.classList.add("cake");
+    cake.innerHTML = "🎂";
+
+    let x = Math.random()*(window.innerWidth-50);
+    let y = -50;
+
+    cake.style.left = x + "px";
+    cake.style.top = y + "px";
+
+    document.body.appendChild(cake);
+
+    let fall = setInterval(()=>{
+        y += 5;
+        cake.style.top = y + "px";
+
+        let basketRect = basket.getBoundingClientRect();
+        let cakeRect = cake.getBoundingClientRect();
+
+        if(
+            cakeRect.bottom >= basketRect.top &&
+            cakeRect.left < basketRect.right &&
+            cakeRect.right > basketRect.left
+        ){
+            score++;
+            scoreBox.innerHTML =
+            `Score: ${score} | Missed: ${missed}`;
+            cake.remove();
+            clearInterval(fall);
+        }
+
+        if(y > window.innerHeight){
+            missed++;
+            scoreBox.innerHTML =
+            `Score: ${score} | Missed: ${missed}`;
+            cake.remove();
+            clearInterval(fall);
+
+            if(missed >= 5){
+                alert(
+                "😂 GAME OVER!\n\nYou missed too many cakes!\nNow buy a real birthday cake! 🎂🎉"
+                );
+                location.reload();
+            }
+        }
+    },30);
+}
+
+setInterval(createCake,800);
+</script>
+
+</body>
+</html>
